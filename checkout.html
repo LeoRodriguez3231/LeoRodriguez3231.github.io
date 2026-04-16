@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout — SneakerStore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="estilos.css"/>
+  <link rel="stylesheet" href="checkout.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dark fixed-top" id="mainNavbar" style="background:rgba(10,10,10,0.97);">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="imagenes/logo.png" alt="Logo" height="40" class="rounded-circle"/>
+        <span class="fw-bold">Zapatillas Lia</span>
+      </a>
+      <span class="text-muted small">
+        <i class="bi bi-lock-fill text-warning me-1"></i>Pago seguro
+      </span>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="checkout-main pt-5 mt-4">
+    <div class="container py-4">
+
+      <!-- STEPS -->
+      <div class="checkout-steps d-flex justify-content-center align-items-center gap-0 mb-5">
+        <div class="step active" id="step-indicator-1">
+          <div class="step-circle">1</div>
+          <span class="step-label">Datos</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-indicator-2">
+          <div class="step-circle">2</div>
+          <span class="step-label">Dirección</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-indicator-3">
+          <div class="step-circle">3</div>
+          <span class="step-label">Pago</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-indicator-4">
+          <div class="step-circle">4</div>
+          <span class="step-label">Confirmación</span>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+
+        <!-- FORMULARIO -->
+        <div class="col-lg-7">
+
+          <!-- STEP 1 — Datos personales -->
+          <div class="checkout-card p-4 rounded-4 mb-4" id="step1">
+            <h5 class="fw-bold mb-4">
+              <span class="step-number me-2">1</span>Datos personales
+            </h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-dark">Nombre *</label>
+                <input type="text" class="form-control form-control-dark" id="chkNombre"
+                       placeholder="Ej: Juan" required/>
+                <div class="invalid-msg" id="err-nombre">Ingresa tu nombre.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Apellido *</label>
+                <input type="text" class="form-control form-control-dark" id="chkApellido"
+                       placeholder="Ej: Pérez" required/>
+                <div class="invalid-msg" id="err-apellido">Ingresa tu apellido.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Email *</label>
+                <input type="email" class="form-control form-control-dark" id="chkEmail"
+                       placeholder="tu@email.com" required/>
+                <div class="invalid-msg" id="err-email">Ingresa un email válido.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Teléfono *</label>
+                <input type="tel" class="form-control form-control-dark" id="chkTelefono"
+                       placeholder="Ej: 999 123 456" required/>
+                <div class="invalid-msg" id="err-telefono">Ingresa tu teléfono.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label-dark">DNI / Documento *</label>
+                <input type="text" class="form-control form-control-dark" id="chkDni"
+                       placeholder="Ej: 12345678" required/>
+                <div class="invalid-msg" id="err-dni">Ingresa tu documento.</div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end mt-4">
+              <button class="btn btn-warning rounded-pill px-4 fw-semibold"
+                      onclick="goToStep(2)">
+                Continuar <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2 — Dirección -->
+          <div class="checkout-card p-4 rounded-4 mb-4 locked" id="step2">
+            <h5 class="fw-bold mb-4">
+              <span class="step-number me-2">2</span>Dirección de envío
+            </h5>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label-dark">Dirección *</label>
+                <input type="text" class="form-control form-control-dark" id="chkDireccion"
+                       placeholder="Ej: Av. Siempre Viva 742" required/>
+                <div class="invalid-msg" id="err-direccion">Ingresa tu dirección.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Ciudad *</label>
+                <input type="text" class="form-control form-control-dark" id="chkCiudad"
+                       placeholder="Ej: Lima" required/>
+                <div class="invalid-msg" id="err-ciudad">Ingresa tu ciudad.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Distrito / Provincia *</label>
+                <input type="text" class="form-control form-control-dark" id="chkDistrito"
+                       placeholder="Ej: Miraflores" required/>
+                <div class="invalid-msg" id="err-distrito">Ingresa tu distrito.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Código Postal</label>
+                <input type="text" class="form-control form-control-dark" id="chkCp"
+                       placeholder="Ej: 15046"/>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">País *</label>
+                <select class="form-select form-control-dark" id="chkPais" required>
+                  <option value="" disabled selected>Selecciona</option>
+                  <option value="PE">Perú</option>
+                  <option value="AR">Argentina</option>
+                  <option value="MX">México</option>
+                  <option value="CL">Chile</option>
+                  <option value="CO">Colombia</option>
+                  <option value="UY">Uruguay</option>
+                </select>
+                <div class="invalid-msg" id="err-pais">Selecciona tu país.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label-dark">Referencias adicionales</label>
+                <input type="text" class="form-control form-control-dark" id="chkReferencia"
+                       placeholder="Ej: Piso 3, depto B, portón azul"/>
+              </div>
+
+              <!-- Tipo de envío -->
+              <div class="col-12 mt-2">
+                <label class="form-label-dark mb-2">Tipo de envío *</label>
+                <div class="row g-2">
+                  <div class="col-12 col-md-6">
+                    <label class="shipping-option" id="ship-standard">
+                      <input type="radio" name="envio" value="standard" checked
+                             onchange="updateShipping(8.99, 'Envío estándar (3-5 días)')"/>
+                      <div class="shipping-option-inner">
+                        <i class="bi bi-truck text-warning fs-4"></i>
+                        <div>
+                          <p class="fw-semibold mb-0 text-white">Estándar</p>
+                          <small class="text-muted">3 a 5 días hábiles</small>
+                        </div>
+                        <span class="ms-auto fw-bold text-warning">S/8.99</span>
+                      </div>
+                    </label>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="shipping-option" id="ship-express">
+                      <input type="radio" name="envio" value="express"
+                             onchange="updateShipping(18.99, 'Envío express (24h)')"/>
+                      <div class="shipping-option-inner">
+                        <i class="bi bi-lightning-fill text-warning fs-4"></i>
+                        <div>
+                          <p class="fw-semibold mb-0 text-white">Express</p>
+                          <small class="text-muted">24 horas</small>
+                        </div>
+                        <span class="ms-auto fw-bold text-warning">S/18.99</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="d-flex justify-content-between mt-4">
+              <button class="btn btn-outline-secondary rounded-pill px-4"
+                      onclick="goToStep(1)">
+                <i class="bi bi-arrow-left me-1"></i> Volver
+              </button>
+              <button class="btn btn-warning rounded-pill px-4 fw-semibold"
+                      onclick="goToStep(3)">
+                Continuar <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3 — Pago -->
+          <div class="checkout-card p-4 rounded-4 mb-4 locked" id="step3">
+            <h5 class="fw-bold mb-4">
+              <span class="step-number me-2">3</span>Método de pago
+            </h5>
+
+            <!-- Selector método -->
+            <div class="row g-2 mb-4">
+              <div class="col-12 col-md-4">
+                <label class="payment-option" id="pay-yape">
+                  <input type="radio" name="pago" value="yape"
+                         onchange="showPaymentForm('yape')" checked/>
+                  <div class="payment-option-inner">
+                    <span class="yape-icon">Y</span>
+                    <span class="fw-semibold text-white">Yape</span>
+                  </div>
+                </label>
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="payment-option" id="pay-tarjeta">
+                  <input type="radio" name="pago" value="tarjeta"
+                         onchange="showPaymentForm('tarjeta')"/>
+                  <div class="payment-option-inner">
+                    <i class="bi bi-credit-card-fill text-warning fs-5"></i>
+                    <span class="fw-semibold text-white">Tarjeta</span>
+                  </div>
+                </label>
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="payment-option" id="pay-transferencia">
+                  <input type="radio" name="pago" value="transferencia"
+                         onchange="showPaymentForm('transferencia')"/>
+                  <div class="payment-option-inner">
+                    <i class="bi bi-bank text-warning fs-5"></i>
+                    <span class="fw-semibold text-white">Transferencia</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- YAPE -->
+            <div id="form-yape" class="payment-form">
+              <div class="yape-box p-4 rounded-3 text-center mb-3">
+                <div class="yape-qr mx-auto mb-3">
+                  <i class="bi bi-qr-code" style="font-size:5rem; color:#6c3fc5;"></i>
+                </div>
+                <p class="fw-bold text-white mb-1">Escanea con tu app Yape</p>
+                <p class="text-muted small mb-3">O yapea al número:</p>
+                <div class="yape-number">+51 999 123 456</div>
+                <p class="text-muted small mt-2">A nombre de: <strong class="text-white">SneakerStore SAC</strong></p>
+              </div>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label-dark">Número Yape con el que pagarás *</label>
+                  <input type="tel" class="form-control form-control-dark" id="yapeNumero"
+                         placeholder="Ej: 999 123 456" required/>
+                  <div class="invalid-msg" id="err-yape">Ingresa tu número Yape.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-dark">Código de operación *</label>
+                  <input type="text" class="form-control form-control-dark" id="yapeCodigo"
+                         placeholder="Ej: 123456789" required/>
+                  <div class="invalid-msg" id="err-yapeCodigo">Ingresa el código de operación.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TARJETA -->
+            <div id="form-tarjeta" class="payment-form d-none">
+              <div class="credit-card-preview mb-4" id="cardPreview">
+                <div class="card-preview-inner">
+                  <div class="d-flex justify-content-between align-items-start mb-4">
+                    <i class="bi bi-credit-card-2-front-fill fs-2 text-white opacity-75"></i>
+                    <span class="card-brand-preview fw-bold text-white" id="cardBrandPreview">VISA</span>
+                  </div>
+                  <p class="card-number-preview" id="cardNumberPreview">•••• •••• •••• ••••</p>
+                  <div class="d-flex justify-content-between align-items-end">
+                    <div>
+                      <small class="text-white-50 d-block" style="font-size:0.65rem;">TITULAR</small>
+                      <span class="card-holder-preview text-white fw-semibold" id="cardHolderPreview">TU NOMBRE</span>
+                    </div>
+                    <div class="text-end">
+                      <small class="text-white-50 d-block" style="font-size:0.65rem;">VENCE</small>
+                      <span class="text-white fw-semibold" id="cardExpPreview">MM/AA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label-dark">Número de tarjeta *</label>
+                  <input type="text" class="form-control form-control-dark" id="cardNumber"
+                         placeholder="1234 5678 9012 3456" maxlength="19"
+                         oninput="formatCardNumber(this)" required/>
+                  <div class="invalid-msg" id="err-cardNumber">Ingresa un número válido.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-dark">Nombre en la tarjeta *</label>
+                  <input type="text" class="form-control form-control-dark" id="cardHolder"
+                         placeholder="Como aparece en la tarjeta"
+                         oninput="updateCardPreview()" required/>
+                  <div class="invalid-msg" id="err-cardHolder">Ingresa el nombre.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-dark">Vencimiento *</label>
+                  <input type="text" class="form-control form-control-dark" id="cardExp"
+                         placeholder="MM/AA" maxlength="5"
+                         oninput="formatCardExp(this)" required/>
+                  <div class="invalid-msg" id="err-cardExp">Fecha inválida.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-dark">CVV *</label>
+                  <div class="position-relative">
+                    <input type="password" class="form-control form-control-dark" id="cardCvv"
+                           placeholder="•••" maxlength="4" required/>
+                    <i class="bi bi-question-circle text-muted position-absolute"
+                       style="right:12px; top:50%; transform:translateY(-50%); cursor:pointer;"
+                       title="3 dígitos al dorso de tu tarjeta"></i>
+                  </div>
+                  <div class="invalid-msg" id="err-cardCvv">CVV inválido.</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 mt-3">
+                <i class="bi bi-shield-lock-fill text-warning"></i>
+                <small class="text-muted">Tus datos están encriptados y protegidos.</small>
+              </div>
+            </div>
+
+            <!-- TRANSFERENCIA -->
+            <div id="form-transferencia" class="payment-form d-none">
+              <div class="transfer-box p-4 rounded-3">
+                <h6 class="fw-bold text-white mb-3">Datos bancarios</h6>
+                <div class="row g-2">
+                  <div class="col-12">
+                    <div class="transfer-row">
+                      <span class="text-muted small">Banco:</span>
+                      <span class="text-white fw-semibold">BCP</span>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="transfer-row">
+                      <span class="text-muted small">Cuenta corriente:</span>
+                      <span class="text-white fw-semibold">193-12345678-0-12</span>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="transfer-row">
+                      <span class="text-muted small">CCI:</span>
+                      <span class="text-white fw-semibold">00219300123456780112</span>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="transfer-row">
+                      <span class="text-muted small">Titular:</span>
+                      <span class="text-white fw-semibold">Zapatillas Lia SAC.</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="alert-info-dark mt-3 p-3 rounded-3">
+                  <i class="bi bi-info-circle text-warning me-2"></i>
+                  <small class="text-muted">Realiza la transferencia y adjunta el comprobante.</small>
+                </div>
+              </div>
+              <div class="mt-3">
+                <label class="form-label-dark">Número de operación *</label>
+                <input type="text" class="form-control form-control-dark" id="transferenciaOp"
+                       placeholder="Ej: 0012345678" required/>
+                <div class="invalid-msg" id="err-transferenciaOp">Ingresa el número de operación.</div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <button class="btn btn-outline-secondary rounded-pill px-4"
+                      onclick="goToStep(2)">
+                <i class="bi bi-arrow-left me-1"></i> Volver
+              </button>
+              <button class="btn btn-warning rounded-pill px-4 fw-semibold"
+                      onclick="processPayment()">
+                <i class="bi bi-lock-fill me-1"></i> Confirmar pago
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 4 — Confirmación -->
+          <div class="checkout-card p-4 rounded-4 d-none" id="step4">
+            <div class="text-center py-4">
+              <div class="success-icon mb-4">
+                <i class="bi bi-check-circle-fill text-warning" style="font-size:4rem;"></i>
+              </div>
+              <h3 class="fw-bold text-white mb-2">¡Pedido confirmado! 🎉</h3>
+              <p class="text-muted mb-1">Gracias por tu compra en SneakerStore.</p>
+              <p class="text-muted small mb-4">
+                Recibirás un email de confirmación en
+                <strong class="text-warning" id="confirmEmail">—</strong>
+              </p>
+              <div class="order-summary-box p-4 rounded-3 text-start mb-4">
+                <h6 class="fw-bold text-white mb-3">Resumen del pedido</h6>
+                <div id="confirmItems"></div>
+                <hr class="border-secondary"/>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Envío:</span>
+                  <span class="text-white" id="confirmShipping">—</span>
+                </div>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="fw-bold text-white">Total pagado:</span>
+                  <span class="fw-bold text-warning fs-5" id="confirmTotal">—</span>
+                </div>
+              </div>
+              <div class="order-number-box p-3 rounded-3 mb-4">
+                <p class="text-muted small mb-1">Número de pedido</p>
+                <p class="fw-bold text-warning fs-5 mb-0" id="orderNumber">—</p>
+              </div>
+              <a href="productos.html" class="btn btn-warning rounded-pill px-5 fw-semibold">
+                Seguir comprando <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RESUMEN LATERAL -->
+        <div class="col-lg-5">
+          <div class="checkout-card p-4 rounded-4 sticky-top" style="top:90px;">
+            <h5 class="fw-bold mb-4">
+              <i class="bi bi-bag text-warning me-2"></i>Resumen
+            </h5>
+            <div id="summaryItems"></div>
+            <hr class="border-secondary my-3"/>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Subtotal:</span>
+              <span class="text-white" id="summarySubtotal">S/0.00</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Envío:</span>
+              <span class="text-white" id="summaryShipping">S/8.99</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Descuento:</span>
+              <span class="text-success" id="summaryDiscount">S/0.00</span>
+            </div>
+            <hr class="border-secondary my-3"/>
+            <div class="d-flex justify-content-between">
+              <span class="fw-bold text-white fs-5">Total:</span>
+              <span class="fw-bold text-warning fs-5" id="summaryTotal">S/0.00</span>
+            </div>
+
+            <!-- Cupón -->
+            <div class="mt-4">
+              <label class="form-label-dark mb-2">¿Tienes un cupón?</label>
+              <div class="d-flex gap-2">
+                <input type="text" class="form-control form-control-dark" id="couponInput"
+                       placeholder="Ej: SNKR10"/>
+                <button class="btn btn-outline-warning rounded-pill px-3 fw-semibold"
+                        onclick="applyCoupon()">
+                  Aplicar
+                </button>
+              </div>
+              <div class="mt-2 small" id="couponMsg"></div>
+            </div>
+
+            <!-- Garantías -->
+            <div class="mt-4 d-flex flex-column gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-shield-check text-warning"></i>
+                <small class="text-muted">Compra 100% segura</small>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-arrow-return-left text-warning"></i>
+                <small class="text-muted">Devolución gratuita en 30 días</small>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-truck text-warning"></i>
+                <small class="text-muted">Envío gratis en compras +S/400</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

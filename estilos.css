@@ -1,0 +1,503 @@
+/* ===========================
+   BASE & TIPOGRAFÍA
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #111;
+  color: #f0f0f0;
+  overflow-x: hidden;
+}
+
+/* Fix global text-muted en fondos oscuros */
+.text-muted {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+#mainNavbar {
+  background: transparent;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+  padding: 1rem 0;
+}
+
+#mainNavbar.scrolled {
+  background: rgba(10, 10, 10, 0.97) !important;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+  padding: 0.5rem 0;
+}
+
+.navbar-brand span {
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: color 0.2s ease;
+  padding: 0.4rem 0.75rem !important;
+  border-radius: 20px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffc107 !important;
+}
+
+/* Badge carrito */
+.badge-cart {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: #ffc107;
+  color: #000;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+/* ===========================
+   HERO
+=========================== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at center, rgba(255, 193, 7, 0.06) 0%, transparent 60%);
+  animation: pulse-bg 6s ease-in-out infinite;
+}
+
+@keyframes pulse-bg {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50%       { transform: scale(1.1); opacity: 1; }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.15;
+}
+
+/* ===========================
+   STATS STRIP
+=========================== */
+.stats-strip {
+  background: #0f0f0f;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stats-strip small {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ===========================
+   SECTION TAG
+=========================== */
+.section-tag {
+  background: rgba(255, 193, 7, 0.12);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.25);
+  padding: 4px 16px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===========================
+   FEATURED / PRODUCTOS
+=========================== */
+.featured {
+  background: #111;
+}
+
+.product-card {
+  background: #1a1a1a;
+  border-radius: 16px !important;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+.card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .card-img-wrapper img {
+  transform: scale(1.06);
+}
+
+.badge-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  z-index: 2;
+}
+
+/* Overlay hover en productos */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.product-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.card-body {
+  background: #1a1a1a;
+  padding: 1.2rem;
+}
+
+.card-body span.text-muted {
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+/* ===========================
+   CTA BANNER
+=========================== */
+.cta-banner {
+  background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+  border-top: 1px solid rgba(255, 193, 7, 0.1);
+  border-bottom: 1px solid rgba(255, 193, 7, 0.1);
+}
+
+.cta-banner p {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* ===========================
+   PAGE HEADER (páginas internas)
+=========================== */
+.page-header {
+  min-height: 40vh;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+  padding-top: 80px;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 193, 7, 0.15);
+}
+
+.page-header-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 193, 7, 0.05) 0%, transparent 70%);
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ===========================
+   FILTROS — productos
+=========================== */
+.filter-btn {
+  transition: all 0.2s ease;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.filter-btn.active {
+  background: #ffc107 !important;
+  color: #000 !important;
+  border-color: #ffc107 !important;
+}
+
+/* ===========================
+   NOSOTROS — Stats
+=========================== */
+.about-stat-card {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease;
+}
+
+.about-stat-card:hover {
+  border-color: rgba(255, 193, 7, 0.3);
+}
+
+.about-stat-card small {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.about-img-wrapper {
+  border: 2px solid rgba(255, 193, 7, 0.15);
+  max-height: 420px;
+}
+
+.about-img-wrapper img {
+  object-fit: cover;
+  height: 420px;
+}
+
+/* ===========================
+   VALORES
+=========================== */
+.value-card {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 193, 7, 0.3);
+}
+
+.value-card p {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ===========================
+   EQUIPO
+=========================== */
+.team-card {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 193, 7, 0.3);
+}
+
+.team-card p {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ===========================
+   CONTACTO — Info cards
+=========================== */
+.contact-info-card {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s ease;
+}
+
+.contact-info-card:hover {
+  border-color: rgba(255, 193, 7, 0.3);
+}
+
+.contact-info-card .text-muted {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ===========================
+   CONTACTO — Formulario
+=========================== */
+.contact-form-card {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.form-control-dark {
+  background: #111 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #f0f0f0 !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 1rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control-dark::placeholder {
+  color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.form-control-dark:focus {
+  border-color: #ffc107 !important;
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.15) !important;
+  outline: none !important;
+}
+
+/* ===========================
+   MAPA PLACEHOLDER
+=========================== */
+.map-placeholder {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  height: 280px;
+}
+
+/* ===========================
+   CARRITO OFFCANVAS
+=========================== */
+.cart-item {
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease;
+}
+
+.cart-item:hover {
+  border-color: rgba(255, 193, 7, 0.2);
+}
+
+.btn-qty {
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.btn-qty:hover {
+  background: #ffc107;
+  color: #000;
+  border-color: #ffc107;
+}
+
+.btn-remove {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  padding: 4px 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-remove:hover {
+  background: #dc3545;
+  color: #fff;
+  border-color: #dc3545;
+}
+
+#cartItems::-webkit-scrollbar {
+  width: 4px;
+}
+
+#cartItems::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+.footer {
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer p.text-muted {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.footer .text-muted.small {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.88rem;
+  display: block;
+  margin-bottom: 6px;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #ffc107;
+}
+
+/* ===========================
+   ANIMACIONES GENERALES
+=========================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* ===========================
+   RESPONSIVE TWEAKS
+=========================== */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .card-img-wrapper {
+    height: 180px;
+  }
+
+  .about-img-wrapper img {
+    height: 260px;
+  }
+
+  .page-header {
+    min-height: 30vh;
+  }
+}
